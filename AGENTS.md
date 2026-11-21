@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- App data (accounts, profiles, ideas, connections, messages) lives in browser localStorage via `src/lib/store.ts`; state changes are pure functions in `src/lib/actions.ts` so they stay testable and can later be swapped for a real backend.
+- Sample founders and ideas are static in `src/lib/mock-data.ts`; demo founders auto-accept requests and auto-reply to messages to make the demo feel live.
+- Pages that require sign-in wrap their content in `AppShell` (client-side redirect to /login); public pages use `Shell`, which shows the sidebar when signed in.
